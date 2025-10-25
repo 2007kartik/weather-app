@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App - Enhanced</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+     <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="background-video.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="w-full max-w-4xl">
+        <!-- Header -->
+        <div class="text-center mb-8 weather-card">
+            <h1 class="text-5xl font-bold text-white mb-2 drop-shadow-lg">Weather Forecast</h1>
+            <p class="text-white text-opacity-90 text-lg">Your personal weather companion</p>
+        </div>
+
+        <!-- Search Card -->
+        <div class="glass-effect rounded-3xl p-6 mb-6 shadow-2xl weather-card">
+            <div class="flex flex-col sm:flex-row gap-3">
+                <div class="flex-1 relative">
+                    <input 
+                        type="text" 
+                        id="city-input" 
+                        placeholder="Enter city name (e.g., London, Tokyo...)" 
+                        class="w-full px-6 py-4 rounded-2xl text-gray-800 text-lg focus:outline-none transition-all duration-300 border-2 border-transparent focus:border-purple-400"
+                    />
+                    <svg class="absolute right-5 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <button 
+                    id="search-button" 
+                    class="search-button px-8 py-4 rounded-2xl text-white font-semibold text-lg shadow-lg">
+                    Get Weather
+                </button>
+                <button 
+                    id="unit-toggle" 
+                    class="glass-effect px-6 py-4 rounded-2xl text-white font-medium text-lg hover:bg-white hover:bg-opacity-20 transition-all duration-300">
+                    Switch to °F
+                </button>
+            </div>
+        </div>
+
+        <!-- Message Display -->
+        <div id="message" class="glass-effect rounded-2xl p-6 mb-6 text-center text-white text-lg shadow-xl weather-card">
+            <div class="flex items-center justify-center gap-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Enter a city name above and click "Get Weather" to start!</span>
+            </div>
+        </div>
+
+        <!-- Weather Display -->
+        <div id="weather-display" class="hidden space-y-6">
+            <!-- Main Weather Card -->
+            <div class="glass-effect rounded-3xl p-8 shadow-2xl weather-card">
+                <div class="text-center">
+                    <h2 id="location-name" class="text-4xl font-bold text-white mb-6 drop-shadow-lg"></h2>
+                    <img id="weather-icon" src="" alt="" class="w-40 h-40 mx-auto weather-icon-main">
+                    <div class="mt-6">
+                        <p id="temperature" class="text-7xl font-bold text-white drop-shadow-lg"></p>
+                        <p id="description" class="text-2xl text-white text-opacity-90 mt-3 capitalize"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 weather-card">
+                <div class="glass-effect rounded-2xl p-6 text-center stat-card shadow-xl">
+                    <div class="flex flex-col items-center">
+                        <svg class="w-10 h-10 text-white mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                        <p class="text-white text-opacity-80 text-sm mb-1">Feels Like</p>
+                        <p id="feels-like" class="text-2xl font-bold text-white"></p>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-2xl p-6 text-center stat-card shadow-xl">
+                    <div class="flex flex-col items-center">
+                        <svg class="w-10 h-10 text-white mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                        </svg>
+                        <p class="text-white text-opacity-80 text-sm mb-1">Humidity</p>
+                        <p id="humidity" class="text-2xl font-bold text-white"></p>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-2xl p-6 text-center stat-card shadow-xl">
+                    <div class="flex flex-col items-center">
+                        <svg class="w-10 h-10 text-white mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                        <p class="text-white text-opacity-80 text-sm mb-1">Wind Speed</p>
+                        <p id="wind-speed" class="text-2xl font-bold text-white"></p>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-2xl p-6 text-center stat-card shadow-xl">
+                    <div class="flex flex-col items-center">
+                        <svg class="w-10 h-10 text-white mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <p class="text-white text-opacity-80 text-sm mb-1">UV Index</p>
+                        <p id="uv-index" class="text-2xl font-bold text-white"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hourly Forecast -->
+            <div class="glass-effect rounded-3xl p-8 shadow-2xl weather-card">
+                <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Hourly Forecast
+                </h3>
+                <div id="hourly-forecast" class="flex overflow-x-auto gap-4 pb-2 scrollbar-hide"></div>
+            </div>
+        </div>
+    </div>
+
+     <!-- Footer -->
+    <footer class="footer">
+        <p>Designed and developed with <span class="heart">❤️</span> by Kartik Mahanor</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
